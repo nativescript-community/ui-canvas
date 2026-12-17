@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.7.0](https://github.com/nativescript-community/ui-canvas/compare/@nativescript-community/ui-canvas@4.6.57...@nativescript-community/ui-canvas@4.7.0) (2026-12-17)
+
+### Features
+
+* **svelte5:** declare the canvasview, shape and canvaslabel elements for svelte-check ([#78](https://github.com/nativescript-community/ui-canvas/issues/78)) ([7e07a66](https://github.com/nativescript-community/ui-canvas/commit/7e07a6664891a1a4cd30421c54c28899880a0414))
+
 ## [4.6.57](https://github.com/nativescript-community/ui-canvas/compare/@nativescript-community/ui-canvas@4.6.56...@nativescript-community/ui-canvas@4.6.57) (2026-10-22)
 
 **Note:** Version bump only for package @nativescript-community/ui-canvas
