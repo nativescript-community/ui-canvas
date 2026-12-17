@@ -35,6 +35,19 @@ function throttle(fn, limit) {
         }
     };
 }
+/**
+ * The attributes of a `<canvasview>`: the JSX typings of the svelte bindings are built from this interface, so a
+ * property is an element attribute when it is declared here. Merged into `CanvasBase` below.
+ */
+export interface CanvasProperties {
+    cached: boolean;
+    hardwareAccelerated: boolean;
+    density: number;
+    callDrawBeforeShapes: boolean;
+    drawFrameRate: boolean;
+}
+export interface CanvasBase extends CanvasProperties {}
+
 export abstract class CanvasBase extends GridLayout {
     // Declare events as static variables, so that they can be set in NativeScript Core XML
     public static drawEvent = 'draw';
@@ -46,9 +59,6 @@ export abstract class CanvasBase extends GridLayout {
     get shapes() {
         return this.mShapes;
     }
-    public cached;
-    public density;
-    public hardwareAccelerated;
 
     drawFrameRate = false;
 
