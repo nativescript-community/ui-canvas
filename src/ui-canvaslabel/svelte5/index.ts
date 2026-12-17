@@ -3,7 +3,8 @@
 /// <reference types="@nativescript-community/svelte-native" preserve="true" />
 import { registerNativeViewElement } from '@nativescript-community/svelte-native/dom';
 import type { EventData } from '@nativescript/core';
-import type { CanvasLabel, Span } from '../canvaslabel';
+import type { Span } from '../canvaslabel';
+import type { VerticalTextAlignment } from '../canvaslabel.common';
 
 // The elements extend the `CanvasAttributes` and `ShapeAttributes` of ui-canvas: this re-export (kept by the declaration
 // emit) loads its typings. It is types only: the ui-canvas tags are NOT registered by this `register()`.
@@ -45,7 +46,8 @@ declare global {
     namespace svelteNative.JSX {
         // the canvas attributes win over the label ones: `iosOverflowSafeArea` is not typed the same by both
         interface CanvasLabelAttributes extends Override<LabelAttributes, CanvasAttributes> {
-            verticalTextAlignment?: CanvasLabel['verticalTextAlignment'];
+            // `middle` is the documented value, the runtime also accepts `center` (and `top`, `bottom`, `initial`)
+            verticalTextAlignment?: VerticalTextAlignment;
         }
         interface CSpanAttributes extends Override<TextBaseAttributes & SpanAttributes, ShapeAttributes & SpanAttribute<SpanKeys>> {
             'on:linkTap'?: (args: EventData) => void;
