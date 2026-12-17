@@ -53,6 +53,48 @@ Here is a complex Vue layout as an example
 
 For full example / doc look at the vue demo and the typings.
 
+## NativeScript + Svelte 5
+
+One import registers the elements and brings their typings: `svelte-check` knows the tags and their attributes, there is nothing to write in the app.
+
+```ts
+// app/main.ts
+import { register } from '@nativescript-community/ui-canvaslabel/svelte5';
+register();
+```
+
+`register()` registers `canvaslabel`, `cspan` and `cgroup` under these names. It is lazy: the plugin is only loaded when a tag is used. It does not register the shapes a label can hold (`line`, `rectangle`...): those come from `register()` of `@nativescript-community/ui-canvas/svelte5`, so call both when you use them. Each one works alone.
+
+```svelte
+<canvaslabel color="white" fontSize={12} ondraw={draw}>
+    <cgroup fontSize={18} verticalAlignment="middle" paddingLeft={20}>
+        <cspan text="Title" fontWeight="bold" />
+        <cspan text={'\n' + subtitle} color="#cccccc" fontSize={16} />
+    </cgroup>
+</canvaslabel>
+```
+
+### Another tag name
+
+To use another name, register the element yourself and declare its attributes. The types come with the `svelte5` import above (in a file that has an import, like `main.ts`):
+
+```ts
+import { registerNativeViewElement } from '@nativescript-community/svelte-native/dom';
+registerNativeViewElement('myLabel', () => require('@nativescript-community/ui-canvaslabel').CanvasLabel);
+
+declare global {
+    namespace svelteNative.JSX {
+        interface IntrinsicElements {
+            myLabel: CanvasLabelAttributes;
+        }
+    }
+}
+```
+
+svelte-native lower-cases the name when registering, so `myLabel` and `mylabel` are the same element at runtime. `svelte-check` only types the tag written exactly as the key you declared: `<myLabel>` is checked, `<mylabel>` works but is not. The default tags are declared in lower case, so `<canvaslabel>` is checked and `<canvasLabel>` is not.
+
+The attributes are also exported by name from `@nativescript-community/ui-canvaslabel/svelte5`: `CanvasLabelAttributes`, `CSpanAttributes` and `CGroupAttributes`. It needs `@nativescript-community/svelte-native` 5 in your app (it is not a dependency of this plugin).
+
 ## Performances
 
 `CanvasLabel` is made to be real fast. It was designed principaly to be used within list views. It uses the technique of drawing the text directly instead of using heavy native text components.
