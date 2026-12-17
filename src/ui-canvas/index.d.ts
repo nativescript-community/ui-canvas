@@ -3,6 +3,7 @@ import { GridLayout } from '@nativescript/core';
 import type { ObservableArray } from '@nativescript/core';
 import Shape from './shapes/shape';
 export * from './canvas';
+export { type CanvasProperties } from './index.common';
 
 export class CanvasView extends GridLayout {
     cached: boolean;
