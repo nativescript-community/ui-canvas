@@ -52,6 +52,7 @@
 * [NativeScript + Vue](#nativescript--vue)
 * [NativeScript + Svelte](#nativescript--svelte)
 * [NativeScript + Svelte 5](#nativescript--svelte-5)
+	* [Another tag name](#another-tag-name)
 * [Draw Method ](#draw-method-)
 	* [Examples:](#examples)
 * [Demos and Development](#demos-and-development)
@@ -159,6 +160,9 @@ registerNativeViewElement('canvasView', () => require('@nativescript-community/u
     <canvasView width="300" height="300" on:draw={draw} />
 </stackLayout>
 ```
+
+
+[](#nativescript--svelte-5)
 
 
 [](#nativescript--svelte-5)
@@ -396,6 +400,7 @@ If you have any questions/issues/comments please feel free to create an issue or
 * [Installation](#installation)
 * [Configuration](#configuration)
 * [NativeScript + Svelte 5](#nativescript--svelte-5)
+	* [Another tag name](#another-tag-name)
 * [Performances](#performances)
 * [TODO / Limitations](#todo--limitations)
 	* [Examples:](#examples)
@@ -470,6 +475,9 @@ Here is a complex Vue layout as an example
 ```
 
 For full example / doc look at the vue demo and the typings.
+
+
+[](#nativescript--svelte-5)
 
 
 [](#nativescript--svelte-5)
