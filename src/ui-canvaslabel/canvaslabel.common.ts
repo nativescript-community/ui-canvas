@@ -546,7 +546,7 @@ export abstract class CanvasLabel extends CanvasView {
     @cssProperty letterSpacing: number;
     @cssProperty lineHeight: number;
     @cssProperty textAlignment: CoreTypes.TextAlignmentType & 'middle';
-    @cssProperty verticalTextAlignment: CoreTypes.VerticalAlignmentType & 'middle';
+    @cssProperty verticalTextAlignment: VerticalTextAlignment;
     @cssProperty textDecoration: CoreTypes.TextDecorationType;
     //@ts-ignore
     @cssProperty textTransform: CoreTypes.TextTransformType;
