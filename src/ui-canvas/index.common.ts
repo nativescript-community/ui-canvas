@@ -151,6 +151,13 @@ export abstract class CanvasBase extends GridLayout {
             super.addChild(view);
         }
     }
+    public insertChild(view: any, atIndex: number) {
+        if (view instanceof Shape) {
+            this.insertShape(view, atIndex);
+        } else {
+            super.insertChild(view, atIndex);
+        }
+    }
 
     private onShapesCollectionChanged(eventData: ChangedData<Shape>) {
         if (eventData.addedCount > 0) {
